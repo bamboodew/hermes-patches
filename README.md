@@ -98,6 +98,19 @@ find ~/.hermes/hermes-agent -name __pycache__ -type d -exec rm -rf {} +
 
 **Note:** R2b and R2c on `run_agent.py` and `model_switch.py` did not get separate backups. If you need to revert them independently, use `git diff` against the upstream hermes-agent commit and invert the hunks manually, or simply reinstall hermes (which regenerates those files from the upstream tree).
 
+## Extended lessons & experience
+
+See **`EXPERIENCE.md`** for the full knowledge base:
+
+- `api_mode` 四态全景（chat_completions / anthropic_messages / codex_responses / bedrock_converse）
+- **2026-05-06 · Azure gpt-5.5 / o3 / o4-mini Responses API 适配**（纯 config，不需打 patch）
+- Picker `(base_url, api_key)` 去重陷阱 + `:80` 端口绕法
+- 通用排障脚手架（curl 裸调二分、dump 对比、grep endpoint 统计）
+- Windows cmd → WSL bash 跨 shell 陷阱
+- Upstream 升级响应流程
+
+README.md 覆盖操作手册 / patch 列表；EXPERIENCE.md 覆盖方法论 / 经验 / 架构理解。
+
 ## License
 
 Patches are offered under the same MIT license as hermes-agent.
